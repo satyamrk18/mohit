@@ -1591,11 +1591,21 @@
       /* ---------- VIDEO (same Vimeo video everywhere for now) ---------- */
       const VIDEO = "https://player.vimeo.com/video/1252247062?h=dc349a0573";
 
-      function mkFrame(title) {
+      //sections videos
+      const VIDEOS = [
+        "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Event Videography
+        "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Automotive Videography
+        "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Product Videography
+        "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Commercial Video Production
+        "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Social Media Reels
+      ];
+      const Section_VIDEO = VIDEOS[0]; // default, still used by the Work popup
+
+      function mkFrame(title, src) {
         const f = document.createElement("iframe");
         f.className = "vframe";
         f.title = title || "vimeo-player";
-        f.src = VIDEO;
+        f.src = src || Section_VIDEO;
         f.width = 640;
         f.height = 360;
         f.setAttribute("frameborder", "0");
@@ -1611,7 +1621,12 @@
         const sf = li.querySelector(".sf"),
           ex = sf.querySelector("iframe");
         if (on && !ex) {
-          sf.appendChild(mkFrame(li.querySelector(".st b").textContent));
+          sf.appendChild(
+            mkFrame(
+              li.querySelector(".st b").textContent,
+              VIDEOS[[...li.parentNode.children].indexOf(li)],
+            ),
+          );
           sf.classList.add("live");
         }
         if (!on && ex) {
