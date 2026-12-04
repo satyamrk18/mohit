@@ -1338,6 +1338,19 @@
           scroll-behavior: auto;
         }
       }
+      /*mobile view adjust */
+      @media (max-width: 700px) {
+        dialog {
+          inset: 0; /* centers it horizontally and vertically */
+          margin: auto;
+          width: 90vw;
+          height: 90svh; /* 90% of the phone screen */
+          max-height: none; /* remove the old 80vh limit */
+          aspect-ratio: auto; /* remove the old 16/9 shape */
+          border-radius: 20px;
+          overflow: hidden;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1566,10 +1579,10 @@
 
     <footer>
       <img
-        src="data:image/png;base64,PASTE_YOUR_LOGO_BASE64_HERE"
+        src="./content/logo.jpeg"
         alt="FRAYMORA Creative Media Studio"
         width="154"
-        height="80"
+        height="90"
       />
       <p>
         Videography, photography, car shoots and video editing in Pune, Nashik
@@ -1589,8 +1602,12 @@
 
     <script>
       /* ---------- VIDEO (same Vimeo video everywhere for now) ---------- */
-      const VIDEO = "https://player.vimeo.com/video/1252247062?h=dc349a0573";
-
+      const WORK_VIDEOS = [
+        "https://player.vimeo.com/video/1252247062?h=dc349a0573", // Event Films
+        "https://player.vimeo.com/video/1252247062?h=dc349a0573", // Automotive Films
+        "https://player.vimeo.com/video/1252247062?h=dc349a0573", // Product Films
+        "https://player.vimeo.com/video/1252247062?h=dc349a0573", // Creative Films
+      ];
       //sections videos
       const VIDEOS = [
         "https://player.vimeo.com/video/1252665365?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Event Videography
@@ -1826,10 +1843,10 @@
       const d = document.getElementById("vid"),
         vbox = document.getElementById("vbox");
       document.querySelectorAll(".card").forEach(
-        (c) =>
+        (c, i) =>
           (c.onclick = () => {
             vbox.innerHTML = "";
-            vbox.appendChild(mkFrame(c.dataset.t));
+            vbox.appendChild(mkFrame(c.dataset.t, WORK_VIDEOS[i]));
             d.showModal();
           }),
       );
