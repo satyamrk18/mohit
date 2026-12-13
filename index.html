@@ -1063,15 +1063,15 @@
         }
       }
       h2.rv {
-        clip-path: inset(0 0 100% 0);
+        opacity: 0;
         transform: translateY(24px);
         transition:
-          clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1),
-          transform 0.9s,
-          opacity 0.9s;
+          opacity 0.9s,
+          transform 0.9s;
       }
       h2.rv.in {
-        clip-path: inset(0);
+        opacity: 1;
+        transform: none;
       }
       .rail.rv .card {
         opacity: 0;
@@ -1560,6 +1560,15 @@
                   width="18px"
                 />
               </a>
+              <a class="btn" href="tel:+919763848017">
+                Call +91 919763848017
+                <img
+                  src="./content/phone-call.png"
+                  alt="phone"
+                  height="18px"
+                  width="18px"
+                />
+              </a>
             </div>
           </div>
           <form
@@ -1689,7 +1698,7 @@
               io.unobserve(x.target);
             }
           }),
-        { threshold: 0.15 },
+        { threshold: 0, rootMargin: "0px 0px -10% 0px" },
       );
       document.querySelectorAll(".rv").forEach((el) => io.observe(el));
       const IC = [
@@ -1870,6 +1879,14 @@
         if (e.target === d) d.close();
       };
       d.onclose = () => (vbox.innerHTML = ""); // stops the video on close / Esc
+      //always show the services and our work even js fails
+      setTimeout(
+        () =>
+          document
+            .querySelectorAll(".rv")
+            .forEach((el) => el.classList.add("in")),
+        4000,
+      );
     </script>
   </body>
 </html>
