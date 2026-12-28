@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-IN">
   <head>
+    <link rel="icon" type="image/png" href="./content/logo.jpeg" />
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -1573,26 +1574,53 @@
             </div>
           </div>
           <form
+            action="https://api.web3forms.com/submit"
+            method="POST"
             class="rv"
             onsubmit="
               event.preventDefault();
-              this.querySelector('button').textContent =
-                'Thanks, we will reply soon';
+              fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+              }).then(() => {
+                this.querySelector('button').textContent =
+                  'Thanks, we will reply soon';
+              });
             "
           >
-            <label>Name<input required autocomplete="name" /></label>
-            <label>Email or phone<input required autocomplete="email" /></label>
-            <label
-              >Project type<select>
+            <input
+              type="hidden"
+              name="access_key"
+              value="f0df0b5e-dfe1-4c1b-8b9b-879c42f1172c"
+            />
+
+            <label>
+              Name
+              <input type="text" name="name" required />
+            </label>
+
+            <label>
+              Email or phone
+              <input type="text" name="contact" required />
+            </label>
+
+            <label>
+              Project type
+              <select name="project_type">
                 <option>Event film</option>
                 <option>Automotive film</option>
                 <option>Product film</option>
                 <option>Creative film</option>
-                <option>Dron film</option>
+                <option>Drone film</option>
                 <option>Other film</option>
-              </select></label
-            >
-            <label>Tell us about it<textarea></textarea></label>
+              </select>
+            </label>
+
+            <label>
+              Tell us about it
+              <textarea name="message"></textarea>
+            </label>
+
             <button class="btn fill" type="submit">Send inquiry</button>
           </form>
         </div>
@@ -1633,7 +1661,7 @@
         "https://player.vimeo.com/video/1252247062?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Event Films
         "https://player.vimeo.com/video/1258342271?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Automotive Films
         "https://player.vimeo.com/video/1252247062?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Product Films
-        "https://player.vimeo.com/video/1252247062?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Creative Films
+        "https://player.vimeo.com/video/1258390683?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Creative Films
       ];
       //sections videos
       const VIDEOS = [
