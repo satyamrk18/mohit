@@ -1361,17 +1361,8 @@
           scroll-behavior: auto;
         }
       }
-      /*mobile view adjust */
       /* mobile view adjust */
       @media (max-width: 700px) {
-        /* About video: full width, no inner gap */
-        .about .photo {
-          width: 100%;
-          padding: 0;
-          border-radius: 16px;
-          aspect-ratio: 4 / 3;
-        }
-
         /* Popup video: fits the screen in the video's shape */
         dialog {
           --w: min(92vw, calc(85svh * 9 / 16));
