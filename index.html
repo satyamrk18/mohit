@@ -158,10 +158,13 @@
       }
       .about .photo {
         position: relative;
+        display: block;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+        padding: 0;
+        aspect-ratio: 9 / 16;
         overflow: hidden;
-        aspect-ratio: 4 / 3;
-        height: auto;
-        min-height: 0;
       }
       .about .photo iframe {
         position: absolute;
@@ -169,7 +172,6 @@
         width: 100%;
         height: 100%;
         border: 0;
-        z-index: 2;
       }
       a {
         color: inherit;
@@ -1376,6 +1378,57 @@
           overflow: hidden;
         }
       }
+      .a-info h3 {
+        font-size: 2rem;
+      }
+      .a-info small {
+        color: var(--gold-l);
+        letter-spacing: 0.08em;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+      }
+      .tags li {
+        border: 1px solid rgba(232, 195, 126, 0.4);
+        border-radius: 999px;
+        padding: 0.35rem 1rem;
+        font-size: 0.85rem;
+      }
+
+      @media (min-width: 800px) {
+        .about .grid {
+          grid-template-areas: "title video" "info video";
+          row-gap: 1.5rem;
+        }
+        .a-title {
+          grid-area: title;
+          align-self: end;
+        }
+        .about .photo {
+          grid-area: video;
+        }
+        .a-info {
+          grid-area: info;
+          align-self: start;
+        }
+        .about .photo {
+          max-width: 350px;
+        }
+      }
+
+      .type .rest {
+        visibility: hidden;
+      }
+      .type.typing .done::after {
+        content: "|";
+        color: var(--gold-l);
+        margin-right: -0.3em;
+      }
     </style>
   </head>
   <body>
@@ -1527,6 +1580,7 @@
 
       <section class="about" id="about">
         <div class="wrap grid">
+          <h2 class="a-title type">Behind Every Frame, There's a Story.</h2>
           <div class="photo rv">
             <iframe
               src="https://player.vimeo.com/video/1259089246?title=0&amp;byline=0&amp;portrait=0"
@@ -1542,8 +1596,9 @@
               allowfullscreen
             ></iframe>
           </div>
-          <div class="rv">
-            <h2>Behind Every Frame, There's a Story.</h2>
+          <div class="a-info rv">
+            <h3 class="type">Mohit Rajguru</h3>
+            <small>Founder &amp; Cinematographer</small>
             <p>
               FRAYMORA is a videography and visual storytelling studio founded
               by Mohit. I believe every moment has a story worth telling. My
@@ -1551,11 +1606,11 @@
               perspectives that often go unnoticed. Through FRAYMORA, I aim to
               turn ordinary moments into cinematic experiences that people can
               relive forever.
+              <a class="btn fill" href="#contact">Work With Me</a>
             </p>
           </div>
         </div>
       </section>
-
       <section class="contact" id="contact">
         <div class="wrap">
           <div class="rv">
@@ -1692,6 +1747,38 @@
     </dialog>
 
     <script>
+      /* typing effect */
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        const typer = new IntersectionObserver(
+          (entries) =>
+            entries.forEach(({ isIntersecting, target: el }) => {
+              if (!isIntersecting) return;
+              typer.unobserve(el);
+              const text = el.dataset.text;
+              let i = 0;
+              el.classList.add("typing");
+              const timer = setInterval(() => {
+                i++;
+                el.firstChild.textContent = text.slice(0, i);
+                el.lastChild.textContent = text.slice(i);
+                if (i >= text.length) {
+                  clearInterval(timer);
+                  el.classList.remove("typing");
+                }
+              }, 60);
+            }),
+          { threshold: 0.6 },
+        );
+
+        document.querySelectorAll(".type").forEach((el) => {
+          const text = el.textContent.trim();
+          el.dataset.text = text;
+          el.setAttribute("aria-label", text);
+          el.innerHTML = '<span class="done"></span><span class="rest"></span>';
+          el.lastChild.textContent = text;
+          typer.observe(el);
+        });
+      }
       /* ---------- VIDEO (same Vimeo video everywhere for now) ---------- */
       const WORK_VIDEOS = [
         "https://player.vimeo.com/video/1258392527?title=0&amp;byline=0&amp;portrait=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479", // Event Films
