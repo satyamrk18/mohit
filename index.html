@@ -5,7 +5,12 @@
       name="google-site-verification"
       content="l3vQAMsEP0piraF7ay_NesiAcJeRz8j9rfvb_VRcEcQ"
     />
-    <link rel="icon" type="image/png" href="./content/logo2.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/content/logo2.png"
+    />
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -150,6 +155,21 @@
       img {
         max-width: 100%;
         display: block;
+      }
+      .about .photo {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        height: auto;
+        min-height: 0;
+      }
+      .about .photo iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        z-index: 2;
       }
       a {
         color: inherit;
@@ -896,6 +916,7 @@
         display: grid;
         gap: 0.35rem;
       }
+
       input,
       textarea,
       select {
@@ -1341,14 +1362,25 @@
         }
       }
       /*mobile view adjust */
+      /* mobile view adjust */
       @media (max-width: 700px) {
+        /* About video: full width, no inner gap */
+        .about .photo {
+          width: 100%;
+          padding: 0;
+          border-radius: 16px;
+          aspect-ratio: 4 / 3;
+        }
+
+        /* Popup video: fits the screen in the video's shape */
         dialog {
-          inset: 0; /* centers it horizontally and vertically */
+          --w: min(92vw, calc(85svh * 9 / 16));
+          width: var(--w);
+          height: calc(var(--w) * 16 / 9);
+          max-width: none;
+          max-height: none;
+          inset: 0;
           margin: auto;
-          width: 90vw;
-          height: 90svh; /* 90% of the phone screen */
-          max-height: none; /* remove the old 80vh limit */
-          aspect-ratio: auto; /* remove the old 16/9 shape */
           border-radius: 20px;
           overflow: hidden;
         }
@@ -1505,7 +1537,19 @@
       <section class="about" id="about">
         <div class="wrap grid">
           <div class="photo rv">
-            Photo or behind-the-scenes video of Mohit goes here
+            <iframe
+              src="https://player.vimeo.com/video/1259089246?title=0&amp;byline=0&amp;portrait=0"
+              title="video bts"
+              allow="
+                autoplay;
+                fullscreen;
+                picture-in-picture;
+                encrypted-media;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
           <div class="rv">
             <h2>Behind Every Frame, There's a Story.</h2>
